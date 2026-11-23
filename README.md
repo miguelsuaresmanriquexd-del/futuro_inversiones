@@ -17,4 +17,4 @@ se realizo algo de editar y un formulario dentro de eso.
 se realizo el metodo actualizar y eliminar en las tablas  creadas del proyecto
 
 ## trabajo hoy 23/11/2026
-se agregos json al proyecto como actividad para agregar productos de esa manera y demas
+se agregos json al proyecto como actividad para agregar productos de esa manera y demas cosas al proyecto
