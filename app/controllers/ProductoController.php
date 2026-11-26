@@ -39,31 +39,33 @@ class ProductoController
         }
     }
 
-    public function editar(){
+    public function editar()
+    {
         $id = filter_input(INPUT_GET, 'idProducto', FILTER_VALIDATE_INT);
 
-        if (!$id){
+        if (!$id) {
             echo "ocurrio un error buscando el id";
             return;
         }
-        
+
         $producto = new Producto();
         $producto = $producto->getById($id);
 
         require_once __DIR__ . '/../views/producto/editar.php';
     }
 
-    public function actualizar(){
+    public function actualizar()
+    {
         $nombreProd = $_POST['nombreProd'] ?? $_POST['nombre'] ?? null;
         $precioProduc = $_POST['precioProduc'] ?? $_POST['precio'] ?? null;
         $stock = $_POST['stock'] ?? null;
         $idProducto = $_POST['idProducto'] ?? $_POST['id'] ?? null;
-        
+
         if (!$idProducto) {
             echo "Error: No se recibió el ID del producto a actualizar.";
             exit();
         }
-        
+
         $producto = new Producto();
         $resultado = $producto->actualizar($nombreProd, $precioProduc, $stock, $idProducto);
 
@@ -71,13 +73,25 @@ class ProductoController
         exit();
     }
 
-    public function eliminar(){
+    public function eliminar()
+    {
         $id = $_GET['id'] ?? $_GET['idProducto'] ?? null;
-        
+
         $producto = new Producto();
         $resultado = $producto->eliminar($id);
 
         header("Location: /producto/index");
         exit();
+    }
+
+    public function listarJson()
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        $producto = new Producto();
+
+        $productos_lista = $producto->getAll();
+
+        echo json_encode($productos_lista, JSON_PRETTY_PRINT, JSON_UNESCAPED_UNICODE);
     }
 }

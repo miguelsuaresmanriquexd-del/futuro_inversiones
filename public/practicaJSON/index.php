@@ -168,3 +168,81 @@ if ($encontrado) {
     echo "No se encontró el producto con ID " . $id_buscar;
 
 }
+
+
+// ==================================================
+// 4. RESPUESTAS HTTP CON PHP Y JSON - EJERCICIO 1
+// ==================================================
+
+echo "<h2>4. Respuestas HTTP con PHP y JSON - Ejercicio 1</h2>";
+
+$producto = [
+    "id" => 1,
+    "nombre" => "Mouse",
+    "precio" => 35000
+];
+
+$idBuscado = 1;
+
+echo "<h3>Consulta del producto Mouse</h3>";
+
+if ($idBuscado === $producto["id"]) {
+
+    echo "Producto encontrado correctamente.<br>";
+
+    echo "<pre>";
+    echo json_encode($producto, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    echo "</pre>";
+
+} else {
+
+    echo "Producto no encontrado.<br>";
+
+    echo "<pre>";
+    echo json_encode([
+        "mensaje" => "Producto no encontrado"
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    echo "</pre>";
+
+}
+
+
+// ==================================================
+// 5. RESPUESTAS HTTP CON PHP Y JSON - EJERCICIO 2
+// ==================================================
+
+echo "<h2>5. Respuestas HTTP con PHP y JSON - Ejercicio 2</h2>";
+
+$producto = [
+    "id" => 3,
+    "nombre" => "Monitor",
+    "precio" => 780000,
+    "stock" => 6
+];
+
+$idBuscado = 3;
+
+echo "<h3>Consulta del producto Monitor</h3>";
+
+if ($idBuscado === $producto["id"]) {
+
+    echo "Producto encontrado correctamente.<br>";
+
+    echo "<pre>";
+    echo json_encode($producto, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    echo "</pre>";
+
+} else {
+
+    echo "Producto no encontrado.<br>";
+
+    echo "<pre>";
+    echo json_encode([
+        "mensaje" => "El producto no existe"
+    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    echo "</pre>";
+
+}
+
+?>
+                 

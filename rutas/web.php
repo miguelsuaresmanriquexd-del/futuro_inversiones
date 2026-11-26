@@ -1,51 +1,98 @@
+
 <?php
 
 return [
+
+    // =====================================
+    // RUTAS GET
+    // =====================================
+
     "GET" => [
-        "/Usuario"         => ['UsuarioController', 'index'],
-        "/Usuario/crear"   => ['UsuarioController', 'crear'],
-        "/usuario"         => ['UsuarioController', 'index'],
 
-        "/Producto"        => ['ProductoController', 'index'],
-        "/Producto/crear"  => ['ProductoController', 'crear'],
-        "/producto"        => ['ProductoController', 'index'],
+        // USUARIOS
+        "/Usuario" => ['UsuarioController', 'index'],
+        "/usuario" => ['UsuarioController', 'index'],
 
-        "/proveedor"       => ['ProveedorController', 'index'],
+        "/Usuario/crear" => ['UsuarioController', 'crear'],
+        "/usuario/crear" => ['UsuarioController', 'crear'],
+
+        "/Usuario/editar" => ['UsuarioController', 'editar'],
+        "/usuario/editar" => ['UsuarioController', 'editar'],
+
+
+        // PRODUCTOS
+        "/Producto" => ['ProductoController', 'index'],
+        "/producto" => ['ProductoController', 'index'],
+
+        "/Producto/crear" => ['ProductoController', 'crear'],
+        "/producto/crear" => ['ProductoController', 'crear'],
+
+        "/Producto/editar" => ['ProductoController', 'editar'],
+        "/producto/editar" => ['ProductoController', 'editar'],
+        "/api/producto" => ['ProductoController', 'listarJson'],
+        "/"=> ['HomeController', 'index'],
+
+
+        // PROVEEDORES
+        "/proveedor" => ['ProveedorController', 'index'],
+
         "/proveedor/crear" => ['ProveedorController', 'crear'],
 
-        "/Cliente"         => ['ClienteController', 'index'],
-        "/Cliente/crear"   => ['ClienteController', 'crear'],
+        "/proveedor/editar" => ['ProveedorController', 'editar'],
 
-        "/Compra"          => ['CompraController', 'index'],
-        "/Compra/crear"    => ['CompraController', 'crear'],
 
-        "/Venta"           => ['VentaController', 'index'],
-        "/Venta/crear"     => ['VentaController', 'crear'],
+        // CLIENTES
+        "/Cliente" => ['ClienteController', 'index'],
+        "/cliente" => ['ClienteController', 'index'],
 
-        "/Ciudad"          => ['CiudadController', 'index'],
-        "/Ciudad/crear"    => ['CiudadController', 'crear'],
+        "/Cliente/crear" => ['ClienteController', 'crear'],
+        "/cliente/crear" => ['ClienteController', 'crear'],
+
+        "/Cliente/editar" => ['ClienteController', 'editar'],
+        "/cliente/editar" => ['ClienteController', 'editar'],
+
     ],
+
+
+    // =====================================
+    // RUTAS POST
+    // =====================================
+
     "POST" => [
-        "/Producto/crear"    => ['ProductoController', 'crear'],
-        "/Producto/Guardar"  => ['ProductoController', 'Guardar'],
-        "/Producto/editar"   => ['ProductoController', 'editar'],
-        "/Producto/eliminar" => ['ProductoController', 'eliminar'],
 
-        "/Usuario/crear"     => ['UsuarioController', 'crear'],
-        "/Usuario/Guardar"   => ['UsuarioController', 'Guardar'],
-        "/Usuario/editar"    => ['UsuarioController', 'editar'],
-        "/Usuario/eliminar"  => ['UsuarioController', 'eliminar'],
+        // USUARIOS
+        "/Usuario/Guardar" => ['UsuarioController', 'Guardar'],
+        "/usuario" => ['UsuarioController', 'Guardar'],
+        "/usuario/Guardar" => ['UsuarioController', 'Guardar'],
 
-        "/Cliente/Guardar"   => ['ClienteController', 'Guardar'],
-        "/Cliente/editar"    => ['ClienteController', 'editar'],
-        "/Cliente/eliminar"  => ['ClienteController', 'eliminar'],
+        "/Usuario/actualizar" => ['UsuarioController', 'actualizar'],
+        "/usuario/actualizar" => ['UsuarioController', 'actualizar'],
 
+
+        // PRODUCTOS
+        "/Producto/Guardar" => ['ProductoController', 'Guardar'],
+        "/producto" => ['ProductoController', 'Guardar'],
+        "/producto/Guardar" => ['ProductoController', 'Guardar'],
+
+        "/Producto/actualizar" => ['ProductoController', 'actualizar'],
+        "/producto/actualizar" => ['ProductoController', 'actualizar'],
+
+
+        // PROVEEDORES
         "/proveedor/Guardar" => ['ProveedorController', 'Guardar'],
-        "/proveedor/editar"  => ['ProveedorController', 'editar'],
-        "/proveedor/eliminar"=> ['ProveedorController', 'eliminar'],
+        "/proveedor" => ['ProveedorController', 'Guardar'],
 
-        "/Compra/Guardar"    => ['CompraController', 'Guardar'],
-        "/Venta/Guardar"     => ['VentaController', 'Guardar'],
-        "/Ciudad/Guardar"    => ['CiudadController', 'Guardar'],
+        "/proveedor/actualizar" => ['ProveedorController', 'actualizar'],
+
+
+        // CLIENTES
+        "/Cliente/Guardar" => ['ClienteController', 'Guardar'],
+        "/cliente" => ['ClienteController', 'Guardar'],
+
+        "/Cliente/actualizar" => ['ClienteController', 'actualizar'],
+        "/cliente/actualizar" => ['ClienteController', 'actualizar'],
+
     ]
+
 ];
+
