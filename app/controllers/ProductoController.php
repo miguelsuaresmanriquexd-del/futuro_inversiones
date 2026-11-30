@@ -94,4 +94,35 @@ class ProductoController
 
         echo json_encode($productos_lista, JSON_PRETTY_PRINT, JSON_UNESCAPED_UNICODE);
     }
+    public function guardarJson()
+    {
+        header("content-Type: application/json ");
+        $json = file_get_contents("php://input");
+        $datos = json_decode($json, true);
+         $nombreProd = $datos['nombreProd'];
+        $precioProduc = $datos['precioProduc'];
+        $stock = $datos['stock'];
+        $idProducto = $datos['idProducto'];
+
+        $producto = new Producto();
+
+        $resultado = $producto->Guardar(
+            $nombreProd,
+            $precioProduc,
+            $stock,
+            $idProducto
+        );
+
+        if ($resultado) {
+            echo json_encode([
+                "success" => true,
+                "mensaje" => "Producto registrado correctamente"
+            ]);
+        }else{
+             echo json_encode([
+                "success" => false,
+                "mensaje" => "Error al registrar el producto"
+            ]);
+        }
+    }
 }

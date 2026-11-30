@@ -50,6 +50,8 @@ return [
 
         "/Cliente/editar" => ['ClienteController', 'editar'],
         "/cliente/editar" => ['ClienteController', 'editar'],
+        "/api/cliente" => ['ClienteController', 'listarJson'],
+
 
     ],
 
@@ -76,6 +78,7 @@ return [
 
         "/Producto/actualizar" => ['ProductoController', 'actualizar'],
         "/producto/actualizar" => ['ProductoController', 'actualizar'],
+         "/api/producto" => ['ProductoController', 'guardarJson'],
 
 
         // PROVEEDORES
@@ -91,6 +94,7 @@ return [
 
         "/Cliente/actualizar" => ['ClienteController', 'actualizar'],
         "/cliente/actualizar" => ['ClienteController', 'actualizar'],
+        "/api/cliente" => ['ClienteController', 'guardarJson'],
 
     ]
 

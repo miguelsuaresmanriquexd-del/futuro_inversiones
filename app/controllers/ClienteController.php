@@ -72,5 +72,52 @@ class ClienteController
         header("Location: /cliente/index");
         exit();
     }
+    public function listarJson()
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        $cliente = new Cliente();
+
+        $clientes_lista = $cliente->getAll();
+
+        echo json_encode($clientes_lista, JSON_PRETTY_PRINT, JSON_UNESCAPED_UNICODE);
+    }
+    public function guardarJson()
+    {
+        header("content-Type: application/json ");
+        $json = file_get_contents("php://input");
+        $datos = json_decode($json, true);
+        $nDocCliente = $datos['nDocCliente'];
+        $nombreClie = $datos['nombreClie'];
+        $telefonoClie = $datos['telefonoClie'];
+        $direccionClie = $datos['direccionClie'];
+        $correoClie = $datos['correoClie'];
+        $idCiudad = $datos['idCiudad'];
+
+        $cliente = new Cliente();
+
+
+        $resultado = $cliente->Guardar(
+            $idCiudad,
+            $nDocCliente,
+            $nombreClie,
+            $telefonoClie,
+            $direccionClie,
+            $correoClie
+
+        );
+
+        if ($resultado) {
+            echo json_encode([
+                "success" => true,
+                "mensaje" => "Cliente registrado correctamente"
+            ]);
+        } else {
+            echo json_encode([
+                "success" => false,
+                "mensaje" => "Error al registrar el cliente"
+            ]);
+        }
+    }
 }
 

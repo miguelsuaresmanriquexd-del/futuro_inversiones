@@ -59,4 +59,12 @@ class Cliente {
         $consulta = $this->connection->prepare($sql);
         return $consulta->execute([$id]);
     }
+    public function listarJson()
+    {
+        $sql = "SELECT * FROM cliente";
+        $consulta = $this->connection->prepare($sql);
+        $consulta->execute();
+        return json_encode($consulta->fetchAll(PDO::FETCH_ASSOC));
+    }
 }
+
